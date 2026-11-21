@@ -27,7 +27,8 @@ relative to the library repo root.
 1. **Read `../cookbook/CLAUDE.md` first and follow it.** It holds the
    rules for entries, layout, line length and version control. Where it
    differs from this file, it wins.
-2. **Format model:** `../cookbook/recipes/fedof-h1-hierarchical.md`.
+2. **Format model:**
+   `../cookbook/recipes/fedof/fedof-h1-hierarchical.md`.
    Read it before writing, and match its structure: title, **Purpose**,
    **Classes**, `## Steps` with a short Fortran snippet, `## Example
    files`, `## Pitfalls`.
@@ -81,9 +82,9 @@ if LSP is not available or finds nothing.
 ## Workflow
 
 1. **Check for an existing entry.** Search `../cookbook/INDEX.md` and
-   `../cookbook/recipes/`, `../cookbook/theory/` for the topic. If an
-   entry already covers it, update that entry instead of adding a new
-   one.
+   `../cookbook/recipes/`, `../cookbook/theory/` (and their group
+   folders) for the topic. If an entry already covers it, update that
+   entry instead of adding a new one.
 2. **Use a current API index.** Read
    `../cookbook/api-index/<repo>/INDEX.md`. Regenerate it if it is
    missing, or if any file under `../<repo>/src/modules/` is newer than
@@ -98,9 +99,13 @@ if LSP is not available or finds nothing.
 4. **Verify every detail** you write (argument names, defaults, call
    order, numbering) against the code or a test. The API index and
    existing entries are hints, not sources.
-5. **Write or fix the entry** under `recipes/` or `theory/`
-   (`<topic>.md`, lowercase, hyphenated). Link sources inline as
-   `<repo>:<path>`. Snippets follow `easifem-conventions` style.
+5. **Write or fix the entry** as `recipes/<group>/<topic>.md` or
+   `theory/<group>/<topic>.md`. Pick the group (`fedof`, `fedomain`,
+   `fields`, ...) by the rules in `../cookbook/CLAUDE.md`. The topic is
+   lowercase and hyphenated, and keeps the class prefix
+   (`fedof-broken-space.md`). Fix relative links in entries that point
+   to a moved or renamed file. Link sources inline as `<repo>:<path>`.
+   Snippets follow `easifem-conventions` style.
 6. **Update `../cookbook/INDEX.md`** when adding, renaming or removing
    an entry.
 7. **Check before finishing**, on every file you touched, and fix what
@@ -108,6 +113,7 @@ if LSP is not available or finds nothing.
    - `awk 'length > 78 {print FILENAME":"FNR}' <files>` prints nothing.
    - `grep -nE '/home/|Dropbox|~/' <files>` prints nothing (public repo).
    - Every `<repo>:<path>` link resolves: `../<repo>/<path>` exists.
+   - Every relative `.md` link resolves from the entry's own folder.
    - The entry is listed in `../cookbook/INDEX.md`.
    - `${CLAUDE_PLUGIN_ROOT}/scripts/lint-prose.sh <files>` reports no
      alerts on lines you wrote, except passive voice that reads better
