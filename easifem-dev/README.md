@@ -18,7 +18,7 @@ Author: Vikas Sharma, Ph. D. — <https://www.easifem.com> — License: GPL-3.0
 | `/refactor` | Skill | Inventory → mapping table → approval → mechanical rename/restructure → verify. |
 | `/bug-report` | Skill | Files one GitHub issue per finding, titled `[Type] Module: Severity: title` and labelled with the type, after your approval. |
 | `/fix-bug` | Skill | One issue at a time: explain with options → failing test → fix → docs → commit with `Fixes #N`. |
-| `cookbook-writer` | Agent | Drafts or fixes entries in `../cookbook` following its `CLAUDE.md`, modelled on `recipes/fedof-h1-hierarchical.md`. Reads the library repos, never edits them. |
+| `cookbook-writer` | Agent | Drafts or fixes entries in `../cookbook` following its `CLAUDE.md`, modelled on `recipes/fedof/fedof-h1-hierarchical.md`. Reads the library repos, never edits them. |
 | `doc-writer` | Agent | Writes or rewrites FORD docblocks and `!!` comments for whole files or modules, following `docblock-style.md`, then lints with `lint-prose.sh`. Edits comments only, never code. |
 | `reviewer` | Agent | Independent read-only review of changes in a fresh context, using the `/review` checklist plus `lint-prose.sh` and `fortitude --no-fix`. |
 | Command guard | Hook | Denies `easifem install` without `--no-download`, and git write commands in a jj repository. Asks before `easifem clean`, deleting files, commit, push, merge, rebase, hard reset, branch deletion, global git config, and `fortitude check` without `--no-fix`. For jj, also asks before `abandon`, `restore`, `op restore`, `op abandon`, `op revert`, changing or deleting bookmarks, `config --user` and `util gc`. |
@@ -108,7 +108,7 @@ cookbook at `<repo root>/../cookbook` and stops if it is not there.
 What it does:
 
 1. Reads `cookbook/CLAUDE.md` (its rules win) and the format model
-   `recipes/fedof-h1-hierarchical.md`.
+   `recipes/fedof/fedof-h1-hierarchical.md`.
 2. Looks for an existing entry in `INDEX.md`, `recipes/` and
    `theory/`, and updates it rather than adding a duplicate.
 3. Regenerates `api-index/<repo>/INDEX.md` with
@@ -118,8 +118,9 @@ What it does:
    first and grep as a fallback. Snippets are trimmed from real test
    programs. Numbers come from `CALL OK(...)` checks or the code;
    anything it cannot trace is left out or marked `(unverified)`.
-5. Writes `recipes/<topic>.md` or `theory/<topic>.md` and updates
-   `INDEX.md`.
+5. Writes `recipes/<group>/<topic>.md` or `theory/<group>/<topic>.md`
+   and updates `INDEX.md`. Groups are named after library modules
+   (`fedof`, `fedomain`, `fields`); see `cookbook/CLAUDE.md`.
 6. Final checks: no line over 78 characters, no local paths
    (`/home/`, `Dropbox`, `~/`), every `<repo>:<path>` link resolves,
    and the entry is listed in `INDEX.md`.
