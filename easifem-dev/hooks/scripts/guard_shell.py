@@ -20,8 +20,6 @@ JJ = SEP + r"jj(?:\s+-[^\s;&|]+(?:\s+[^\s;&|-][^\s;&|]*)?)*\s+"
 RULES = [
     (SEP + r"easifem\s+clean\b", "easifem clean"),
     (SEP + r"(?:rm|rmdir|unlink)\s", "deleting files"),
-    (GIT + r"commit\b", "git commit"),
-    (GIT + r"push\b", "git push"),
     (GIT + r"merge\b", "git merge"),
     (GIT + r"rebase\b", "git rebase"),
     (GIT + r"reset\s+[^;&|]*--hard\b", "git reset --hard"),
@@ -32,8 +30,6 @@ RULES = [
 ]
 
 JJ_RULES = [
-    (JJ + r"commit\b", "jj commit"),
-    (JJ + r"git\s+push\b", "jj git push"),
     (JJ + r"rebase\b", "jj rebase"),
     (JJ + r"abandon\b", "jj abandon"),
     (JJ + r"restore\b", "jj restore (discards changes)"),
