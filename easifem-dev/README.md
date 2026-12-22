@@ -17,7 +17,7 @@ Author: Vikas Sharma, Ph. D. — <https://www.easifem.com> — License: GPL-3.0
 | `/review` | Skill | Read-only review of changes against the conventions, with a major/minor verdict. |
 | `/refactor` | Skill | Inventory → mapping table → approval → mechanical rename/restructure → verify. |
 | `/bug-report` | Skill | Files one GitHub issue per finding, titled `[Type] Module: Severity: title` and labelled with the type, after your approval. |
-| `/fix-bug` | Skill | One issue at a time: explain with options → failing test → fix → docs → commit with `Fixes #N`. |
+| `/fix-bug` | Skill | One issue at a time: explain as current/fix snippets with options → failing test → fix → docs → commit with `Fixes #N`. |
 | `cookbook-writer` | Agent | Drafts or fixes entries in `../cookbook` following its `CLAUDE.md`, modelled on `recipes/fedof/fedof-h1-hierarchical.md`. Reads the library repos, never edits them. |
 | `doc-writer` | Agent | Writes or rewrites FORD docblocks and `!!` comments for whole files or modules, following `docblock-style.md`, then lints with `lint-prose.sh`. Edits comments only, never code. |
 | `reviewer` | Agent | Independent read-only review of changes in a fresh context, using the `/review` checklist plus `lint-prose.sh` and `fortitude --no-fix`. |
