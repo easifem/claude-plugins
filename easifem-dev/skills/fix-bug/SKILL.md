@@ -18,10 +18,28 @@ Load `easifem-conventions`. Work on exactly one bug at a time.
 
 1. **Read** the issue (`gh issue view <N> --comments`) and the current
    code (it may have changed since the issue was filed).
-2. **Explain** the bug briefly, starting with its location
-   (`File.F90:ProcedureName`), with options `(a)`, `(b)`, `(c)` and a
-   recommendation (mention performance or API impact). "Docs only" is a
-   valid option. **Wait for the user's choice.**
+2. **Explain** the bug as two snippets, in this shape and nothing more:
+
+   ````markdown
+   **`File.F90:ProcedureName`**: <one sentence: what goes wrong>
+
+   Current:
+   ```fortran
+   <only the faulty lines, a few lines of context at most>
+   ```
+
+   Recommended fix (a):
+   ```fortran
+   <the same lines, fixed>
+   ```
+
+   Other options: (b) <one line>; (c) <one line>; docs only.
+   Impact: <performance or API impact, one line, or "none">.
+   ````
+
+   Do not restate the issue, walk through the reasoning, or show the
+   whole procedure. Keep each snippet under about 15 lines; elide
+   unchanged code with `! ...`. **Wait for the user's choice.**
 3. **Failing test first** (unless "docs only"): add or update a
    regression test `<MethodName>_test_<N>.F90` that fails with the current
    code. If existing tests all pass, say so and write one that exposes
@@ -35,8 +53,9 @@ Load `easifem-conventions`. Work on exactly one bug at a time.
    `${CLAUDE_PLUGIN_ROOT}/scripts/build.sh <lib>`, then run the tests with
    `${CLAUDE_PLUGIN_ROOT}/scripts/run-test.sh <File>.F90 ...` (or ask the user to run
    them if they prefer) and confirm they pass.
-7. **Report** what changed (one `File.F90:ProcedureName` per changed
-   procedure), major/minor and downstream steps. Commit only when the user
+7. **Report** in a few lines: one `File.F90:ProcedureName` per changed
+   procedure, the test name and its result, major/minor and downstream
+   steps. No diff recap; the user saw the fix in step 2. Commit only when the user
    says so (typically "tests pass, commit and move to #<next>"). Put
    `Fixes #<N>` in the commit message so the issue closes when it reaches
    the default branch. If only part of the bug is fixed, use
