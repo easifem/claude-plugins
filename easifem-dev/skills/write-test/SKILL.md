@@ -21,7 +21,8 @@ Load `easifem-conventions` and use the test template in
    expected values.
 2. **Pick the file.** `src/modules/<Module>/examples/<MethodName>_test_<N>.F90`
    with the next unused `<N>`. Read one existing test there to match
-   style.
+   style. One method per file; closely related methods (e.g. a getter
+   and its size query) may share a file named after the main one.
 3. **Write the program.**
    - Starts with the `!> author:` / `date:` / `summary:` docblock; no GPL
      header.
