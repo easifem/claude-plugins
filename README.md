@@ -39,6 +39,11 @@ and switch it on in each EASIFEM repo (`base`, `classes`, `elasticity`,
 { "enabledPlugins": { "easifem-dev@easifem": true } }
 ```
 
+## Branches
+
+`main` is the only branch, locally and on GitHub. Push changes straight
+to `main`; there is no `dev` branch.
+
 ## Update
 
 After changing the plugin, bump `version` in
